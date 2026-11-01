@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HotelRental.Api/HotelRental.Api.csproj" />
+    <Project Path="src/HotelRental.Application/HotelRental.Application.csproj" />
+    <Project Path="src/HotelRental.Contracts/HotelRental.Contracts.csproj" />
+    <Project Path="src/HotelRental.Domain/HotelRental.Domain.csproj" />
+    <Project Path="src/HotelRental.Infrastructure/HotelRental.Infrastructure.csproj" />
+    <Project Path="src/HotelRental.Scheduler/HotelRental.Scheduler.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HotelRental.Application.Tests/HotelRental.Application.Tests.csproj" />
+    <Project Path="tests/HotelRental.Domain.Tests/HotelRental.Domain.Tests.csproj" />
+    <Project Path="tests/HotelRental.IntegrationTests/HotelRental.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

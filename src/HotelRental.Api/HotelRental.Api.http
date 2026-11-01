@@ -1,0 +1,9 @@
+@HotelRental.Api_HostAddress = http://localhost:5019
+
+GET {{HotelRental.Api_HostAddress}}/health/live
+
+###
+
+GET {{HotelRental.Api_HostAddress}}/health/ready
+
+###
