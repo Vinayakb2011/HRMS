@@ -49,6 +49,18 @@ import tune from '@material-symbols/svg-400/outlined/tune.svg';
 import upload from '@material-symbols/svg-400/outlined/upload.svg';
 import visibility from '@material-symbols/svg-400/outlined/visibility.svg';
 import warning from '@material-symbols/svg-400/outlined/warning.svg';
+import account_balance_wallet from '@material-symbols/svg-400/outlined/account_balance_wallet.svg';
+import bar_chart from '@material-symbols/svg-400/outlined/bar_chart.svg';
+import chevron_left from '@material-symbols/svg-400/outlined/chevron_left.svg';
+import csv from '@material-symbols/svg-400/outlined/csv.svg';
+import description from '@material-symbols/svg-400/outlined/description.svg';
+import domain from '@material-symbols/svg-400/outlined/domain.svg';
+import event_upcoming from '@material-symbols/svg-400/outlined/event_upcoming.svg';
+import group from '@material-symbols/svg-400/outlined/group.svg';
+import hourglass_top from '@material-symbols/svg-400/outlined/hourglass_top.svg';
+import monitoring from '@material-symbols/svg-400/outlined/monitoring.svg';
+import savings from '@material-symbols/svg-400/outlined/savings.svg';
+import table_view from '@material-symbols/svg-400/outlined/table_view.svg';
 
 // Bundled Material Symbols (Apache-2.0) so icons work on a LAN without internet access.
 const ICONS: Record<string, string> = {
@@ -100,6 +112,18 @@ const ICONS: Record<string, string> = {
   upload,
   visibility,
   warning,
+  account_balance_wallet,
+  bar_chart,
+  chevron_left,
+  csv,
+  description,
+  domain,
+  event_upcoming,
+  group,
+  hourglass_top,
+  monitoring,
+  savings,
+  table_view,
 };
 
 /** Inject once in a top-level component (shell, sign-in pages) before any `<mat-icon svgIcon>` renders. */

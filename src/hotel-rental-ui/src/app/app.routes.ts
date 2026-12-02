@@ -8,6 +8,7 @@ const invoices = () => import('./features/billing/invoices');
 const billing = () => import('./features/billing/billing-run');
 const email = () => import('./features/operations/email');
 const admin = () => import('./features/admin/admin');
+const reports = () => import('./features/reports/reports');
 
 export const routes: Routes = [
   { path: 'login', title: 'Sign in', canActivate: [anonymousGuard], loadComponent: () => authPages().then((m) => m.LoginPage) },
@@ -35,6 +36,8 @@ export const routes: Routes = [
       { path: 'billing-run', title: 'Run billing', data: { permission: P.BillingRun }, loadComponent: () => billing().then((m) => m.BillingRunPage) },
       { path: 'executions', title: 'Billing history', data: { permission: P.SchedulerView }, loadComponent: () => billing().then((m) => m.ExecutionListPage) },
       { path: 'executions/:id', title: 'Billing run', data: { permission: P.SchedulerView }, loadComponent: () => billing().then((m) => m.ExecutionDetailPage) },
+      { path: 'reports', title: 'Reports', data: { permission: P.ReportsView }, loadComponent: () => reports().then((m) => m.ReportCatalogPage) },
+      { path: 'reports/:code', title: 'Report', data: { permission: P.ReportsView }, loadComponent: () => reports().then((m) => m.ReportPage) },
       { path: 'scheduler', title: 'Scheduler', data: { permission: P.SchedulerView }, loadComponent: () => import('./features/operations/scheduler').then((m) => m.SchedulerPage) },
       { path: 'email/outbox', title: 'Email outbox', data: { permission: P.EmailView }, loadComponent: () => email().then((m) => m.EmailOutboxPage) },
       { path: 'email/templates', title: 'Email templates', data: { permission: P.ConfigurationManage }, loadComponent: () => email().then((m) => m.EmailTemplatesPage) },

@@ -648,3 +648,77 @@ export interface EmailTestResult {
   message: string;
   messageId: string | null;
 }
+
+export type ReportColumnType = 'Text' | 'Money' | 'Number' | 'Date' | 'DateTime' | 'Status';
+
+export interface ReportColumn {
+  key: string;
+  title: string;
+  type: ReportColumnType;
+  total: boolean;
+  inPdf: boolean;
+}
+
+export interface ReportDefinition {
+  code: string;
+  title: string;
+  description: string;
+  category: string;
+  filters: string[];
+  statusOptions: string[];
+}
+
+export interface ReportResult {
+  code: string;
+  title: string;
+  subtitle: string;
+  columns: ReportColumn[];
+  rows: Record<string, unknown>[];
+  totals: Record<string, number>;
+  rowCount: number;
+  truncated: boolean;
+  generatedAt: string;
+}
+
+export interface DashboardExecution {
+  id: string;
+  jobName: string;
+  status: string;
+  startedAt: string;
+  billingYear: number | null;
+  billingMonth: number | null;
+  totalInvoices: number;
+}
+
+export interface DashboardTrendPoint {
+  year: number;
+  month: number;
+  invoiced: number;
+  collected: number;
+}
+
+export interface DashboardResponse {
+  billingYear: number;
+  billingMonth: number;
+  activeHotels: number;
+  activeTenants: number;
+  activeAgreements: number;
+  invoiceCount: number;
+  awaitingEmailCount: number;
+  sentCount: number;
+  failedEmails: number;
+  pendingElectricity: number;
+  monthlyTaxableAmount: number;
+  monthlyTaxAmount: number;
+  monthlyInvoiceTotal: number;
+  collectedThisMonth: number;
+  outstandingAmount: number;
+  outstandingCount: number;
+  overdueAmount: number;
+  overdueCount: number;
+  workerOnline: boolean;
+  nextScheduledRun: string | null;
+  lastExecution: DashboardExecution | null;
+  trend: DashboardTrendPoint[];
+  warnings: string[];
+}

@@ -47,6 +47,7 @@ public static class AuditActions
     public const string ConfigurationChange = "ConfigurationChange";
     public const string ElectricityApproval = "ElectricityApproval";
     public const string Import = "Import";
+    public const string ReportExport = "ReportExport";
 }
 
 public static class AuditSources

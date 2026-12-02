@@ -40,6 +40,7 @@ const NAVIGATION: { title: string; items: NavItem[] }[] = [
       { path: '/invoices', label: 'Invoices', icon: 'receipt_long', permission: P.InvoicesView },
       { path: '/billing-run', label: 'Run billing', icon: 'play_circle', permission: P.BillingRun },
       { path: '/executions', label: 'Billing history', icon: 'history', permission: P.SchedulerView },
+      { path: '/reports', label: 'Reports', icon: 'bar_chart', permission: P.ReportsView },
     ],
   },
   {

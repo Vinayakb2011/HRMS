@@ -9,6 +9,7 @@ using HotelRental.Application.Email;
 using HotelRental.Application.Electricity;
 using HotelRental.Application.Settings;
 using HotelRental.Application.Hotels;
+using HotelRental.Application.Reports;
 using HotelRental.Application.Tenants;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -58,6 +59,26 @@ public static class DependencyInjection
         services.AddScoped<IEmailSettingsService, EmailSettingsService>();
         services.AddScoped<IScheduledJob, InvoiceEmailDispatchJob>();
         services.AddScoped<IScheduledJob, FailedEmailRetryJob>();
+        services.AddScoped<ReportLookups>();
+        services.AddScoped<IReportService, ReportService>();
+        services.AddSingleton<IReportExporter, CsvReportExporter>();
+        services.AddScoped<IReport, InvoiceRegisterReport>();
+        services.AddScoped<IReport, HotelInvoiceReport>();
+        services.AddScoped<IReport, TenantInvoiceReport>();
+        services.AddScoped<IReport, ChargeTypeInvoiceReport>();
+        services.AddScoped<IReport, GstSummaryReport>();
+        services.AddScoped<IReport, GstDetailReport>();
+        services.AddScoped<IReport, OutstandingAgeingReport>();
+        services.AddScoped<IReport, CollectionsReport>();
+        services.AddScoped<IReport, TenantStatementReport>();
+        services.AddScoped<IReport, EmailDeliveryReport>();
+        services.AddScoped<IReport, FailedEmailReport>();
+        services.AddScoped<IReport, PendingElectricityReport>();
+        services.AddScoped<IReport, SchedulerExecutionReport>();
+        services.AddScoped<IReport, TenantMasterReport>();
+        services.AddScoped<IReport, AgreementReport>();
+        services.AddScoped<IReport, AuditReport>();
+        services.AddScoped<IDashboardService, DashboardService>();
         return services;
     }
 }

@@ -30,6 +30,8 @@ import { EntityForm, FormValue } from '../../shared/entity-form';
 import { PagedList, StatusChip } from '../../shared/list';
 import { Loading, Pager } from '../../shared/pager';
 import { NEW_AGREEMENT, NEW_TENANT, OPENING_BALANCE_FIELDS, TENANT_FIELDS, agreementFields, chargeConfigurationFields } from './fields';
+import { TenantAudit, TenantEmails, TenantInvoices } from './tenant-history';
+import { ReportViewer } from '../reports/reports';
 
 const BASE = [FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatTableModule, MatMenuModule, StatusChip, Loading];
 const DETAIL = [...BASE, RouterLink, DatePipe, InrPipe, MatTabsModule, EntityForm];
@@ -165,7 +167,7 @@ export class TenantListPage implements OnInit {
 
 @Component({
   selector: 'app-tenant-detail',
-  imports: DETAIL,
+  imports: [...DETAIL, ReportViewer, TenantInvoices, TenantEmails, TenantAudit],
   template: `
     @if (tenant(); as t) {
       <div class="page-header">
@@ -269,6 +271,34 @@ export class TenantListPage implements OnInit {
             </div>
           </div>
         </mat-tab>
+        @if (canReports) {
+          <mat-tab label="Statement">
+            <ng-template matTabContent>
+              <div class="tab-body"><app-report-viewer code="tenant-statement" [tenantId]="t.id" [embedded]="true" /></div>
+            </ng-template>
+          </mat-tab>
+        }
+        @if (canInvoices) {
+          <mat-tab label="Billing history">
+            <ng-template matTabContent>
+              <div class="tab-body"><app-tenant-invoices [tenantId]="t.id" /></div>
+            </ng-template>
+          </mat-tab>
+        }
+        @if (canEmails) {
+          <mat-tab label="Emails">
+            <ng-template matTabContent>
+              <div class="tab-body"><app-tenant-emails [tenantId]="t.id" /></div>
+            </ng-template>
+          </mat-tab>
+        }
+        @if (canAudit) {
+          <mat-tab label="Change history">
+            <ng-template matTabContent>
+              <div class="tab-body"><app-tenant-audit [tenantId]="t.id" /></div>
+            </ng-template>
+          </mat-tab>
+        }
       </mat-tab-group>
     } @else {
       <app-loading [active]="true" />
@@ -286,6 +316,11 @@ export class TenantDetailPage implements OnInit {
   private readonly form = viewChild(EntityForm);
   readonly canManage = inject(AuthService).can(Permissions.MasterDataManage);
   readonly fields = TENANT_FIELDS;
+  private readonly auth = inject(AuthService);
+  readonly canReports = this.auth.can(Permissions.ReportsView);
+  readonly canInvoices = this.auth.can(Permissions.InvoicesView);
+  readonly canEmails = this.auth.can(Permissions.EmailView);
+  readonly canAudit = this.auth.can(Permissions.AuditView);
   readonly tenant = signal<TenantResponse | null>(null);
   readonly formVersion = signal(0);
   readonly agreements = signal<RentalAgreementResponse[]>([]);

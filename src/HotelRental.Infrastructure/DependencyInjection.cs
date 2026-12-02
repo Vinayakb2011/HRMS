@@ -14,7 +14,9 @@ using HotelRental.Infrastructure.Storage;
 using HotelRental.Infrastructure.Documents;
 using HotelRental.Infrastructure.Email;
 using HotelRental.Application.Invoices;
+using HotelRental.Application.Reports;
 using HotelRental.Infrastructure.Persistence.Seeding;
+using HotelRental.Infrastructure.Reports;
 using Npgsql;
 
 namespace HotelRental.Infrastructure;
@@ -61,14 +63,23 @@ public static class DependencyInjection
                 : ActivatorUtilities.CreateInstance<GmailSmtpEmailSender>(sp));
         services.AddSingleton<IInvoiceDocumentRenderer>(sp =>
         {
-            // QuestPDF Community licence is free only below USD 1M annual revenue; set Pdf:QuestPdfLicense otherwise.
-            QuestPDF.Settings.License = Enum.Parse<QuestPDF.Infrastructure.LicenseType>(
-                sp.GetRequiredService<IConfiguration>()["Pdf:QuestPdfLicense"] ?? "Community", ignoreCase: true);
+            ConfigureQuestPdf(sp);
             return new QuestPdfInvoiceRenderer();
+        });
+        services.AddSingleton<IReportExporter, XlsxReportExporter>();
+        services.AddSingleton<IReportExporter>(sp =>
+        {
+            ConfigureQuestPdf(sp);
+            return new PdfReportExporter();
         });
 
         return services;
     }
+
+    // QuestPDF Community licence is free only below USD 1M annual revenue; set Pdf:QuestPdfLicense otherwise.
+    private static void ConfigureQuestPdf(IServiceProvider services) =>
+        QuestPDF.Settings.License = Enum.Parse<QuestPDF.Infrastructure.LicenseType>(
+            services.GetRequiredService<IConfiguration>()["Pdf:QuestPdfLicense"] ?? "Community", ignoreCase: true);
 
     /// <summary>Identity, JWT and authentication services; used by the API only.</summary>
     public static IServiceCollection AddIdentityServices(this IServiceCollection services)
